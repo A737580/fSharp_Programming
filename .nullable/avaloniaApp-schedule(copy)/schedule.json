@@ -1,0 +1,110 @@
+{
+  "groupName": "20490",
+  "days": [
+    {
+      "dayOfWeek": "Понедельник",
+      "classes": [
+        {
+          "time": "10:10-11:40",
+          "weekType": "Both",
+          "classroom": "У 167",
+          "group": "20490",
+          "subject": "Инженерная психология",
+          "classType": "Lecture",
+          "teacher": "Мохов Александр Геннадьевич",
+          "examType": "Exam"
+        },
+        {
+          "time": "11:50-13:20",
+          "weekType": "Upper",
+          "classroom": "У 415",
+          "group": "20490",
+          "subject": "Математический анализ",
+          "classType": "Practice",
+          "teacher": "Иванова Мария Петровна",
+          "examType": "DifferentiatedCredit"
+        }
+      ]
+    },
+    {
+      "dayOfWeek": "Вторник",
+      "classes": [
+        {
+          "time": "08:30-10:00",
+          "weekType": "Lower",
+          "classroom": "К 201",
+          "group": "20490",
+          "subject": "Программирование",
+          "classType": "Lecture",
+          "teacher": "Смирнов Иван Иванович",
+          "examType": "Exam"
+        },
+        {
+          "time": "10:10-11:40",
+          "weekType": "Both",
+          "classroom": "А 305",
+          "group": "20490",
+          "subject": "Физика",
+          "classType": "Practice",
+          "teacher": "Петров Петр Петрович",
+          "examType": "Credit"
+        }
+      ]
+    },
+    {
+      "dayOfWeek": "Среда",
+      "classes": [
+        {
+          "time": "13:30-15:00",
+          "weekType": "Upper",
+          "classroom": "У 220",
+          "group": "20490",
+          "subject": "Базы данных",
+          "classType": "Lecture",
+          "teacher": "Сидоров Алексей Николаевич",
+          "examType": "Exam"
+        }
+      ]
+    },
+    {
+      "dayOfWeek": "Четверг",
+      "classes": [
+        {
+          "time": "08:30-10:00",
+          "weekType": "Both",
+          "classroom": "К 115",
+          "group": "20490",
+          "subject": "Английский язык",
+          "classType": "Practice",
+          "teacher": "Smith Jane",
+          "examType": "DifferentiatedCredit"
+        }
+      ]
+    },
+    {
+      "dayOfWeek": "Пятница",
+      "classes": [
+        {
+          "time": "10:10-11:40",
+          "weekType": "Lower",
+          "classroom": "У 167",
+          "group": "20490",
+          "subject": "Философия",
+          "classType": "Lecture",
+          "teacher": "Козлов Дмитрий Владимирович",
+          "examType": "Credit"
+        },
+        {
+          "time": "11:50-13:20",
+          "weekType": "Upper",
+          "classroom": "А 402",
+          "group": "20490",
+          "subject": "Компьютерные сети",
+          "classType": "Practice",
+          "teacher": "Волков Сергей Анатольевич",
+          "examType": "Exam"
+        }
+      ]
+    }
+  ]
+}

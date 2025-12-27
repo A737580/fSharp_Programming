@@ -1,0 +1,204 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="700"
+        x:Class="avaloniaApp_fsharp_schedule.MainWindow"
+        Title="Менеджер расписания"
+        MinWidth="1000" MinHeight="600">
+    
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+        
+        <!-- Шапка с текущей датой и неделей -->
+        <Border Grid.Row="0" Background="#2C3E50" Padding="20,15">
+            <StackPanel>
+                <TextBlock Text="{Binding CurrentDateText}" 
+                           FontSize="18" 
+                           FontWeight="Bold" 
+                           Foreground="White"
+                           HorizontalAlignment="Center"/>
+                <TextBlock Text="{Binding CurrentWeekText}" 
+                           FontSize="16" 
+                           Foreground="#ECF0F1"
+                           HorizontalAlignment="Center"
+                           Margin="0,5,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Панель навигации с фильтрами -->
+        <Border Grid.Row="1" Background="#34495E" Padding="15,10">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+                <Button Content="Все предметы" 
+                        Command="{Binding FilterAllCommand}"
+                        Classes="nav-button"
+                        Width="150"/>
+                <Button Content="Верхняя неделя" 
+                        Command="{Binding FilterUpperCommand}"
+                        Classes="nav-button"
+                        Width="150"/>
+                <Button Content="Нижняя неделя" 
+                        Command="{Binding FilterLowerCommand}"
+                        Classes="nav-button"
+                        Width="150"/>
+                <Button Content="📂 Загрузить расписание" 
+                        Command="{Binding LoadScheduleCommand}"
+                        Classes="import-button"
+                        Width="200"
+                        Margin="30,0,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Основной контент с днями недели -->
+        <ScrollViewer Grid.Row="2" Padding="20">
+            <ItemsControl Items="{Binding DailySchedules}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,0,0,20" 
+                                BorderBrush="#BDC3C7" 
+                                BorderThickness="1" 
+                                CornerRadius="8"
+                                Background="White">
+                            <StackPanel>
+                                <!-- День недели -->
+                                <Border Background="#3498DB" 
+                                        CornerRadius="8,8,0,0" 
+                                        Padding="15,10">
+                                    <TextBlock Text="{Binding DayOfWeek}" 
+                                               FontSize="16" 
+                                               FontWeight="Bold" 
+                                               Foreground="White"/>
+                                </Border>
+
+                                <!-- Таблица занятий -->
+                                <ItemsControl Items="{Binding Classes}" Margin="10">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Button Command="{Binding $parent[Window].DataContext.ShowExamTypeCommand}"
+                                                    CommandParameter="{Binding}"
+                                                    Classes="class-item"
+                                                    HorizontalContentAlignment="Stretch"
+                                                    Margin="0,5">
+                                                <Grid ColumnDefinitions="120,80,100,80,*,200" 
+                                                      Background="Transparent">
+                                                    
+                                                    <!-- Время -->
+                                                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding Time}" 
+                                                                   FontWeight="SemiBold"
+                                                                   FontSize="13"/>
+                                                    </StackPanel>
+
+                                                    <!-- Неделя -->
+                                                    <Border Grid.Column="1" 
+                                                            Background="{Binding WeekColorBrush}"
+                                                            CornerRadius="4"
+                                                            Padding="5"
+                                                            Margin="5,0"
+                                                            VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding WeekType}" 
+                                                                   FontSize="11"
+                                                                   Foreground="White"
+                                                                   HorizontalAlignment="Center"
+                                                                   TextWrapping="Wrap"/>
+                                                    </Border>
+
+                                                    <!-- Аудитория -->
+                                                    <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding Classroom}" 
+                                                                   FontWeight="SemiBold"
+                                                                   FontSize="13"
+                                                                   Foreground="#E74C3C"/>
+                                                    </StackPanel>
+
+                                                    <!-- Группа -->
+                                                    <StackPanel Grid.Column="3" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding Group}" 
+                                                                   FontSize="12"
+                                                                   Foreground="#7F8C8D"/>
+                                                    </StackPanel>
+
+                                                    <!-- Предмет -->
+                                                    <StackPanel Grid.Column="4" 
+                                                                VerticalAlignment="Center"
+                                                                Margin="10,0">
+                                                        <TextBlock Text="{Binding Subject}" 
+                                                                   FontWeight="SemiBold"
+                                                                   FontSize="13"
+                                                                   TextWrapping="Wrap"/>
+                                                        <TextBlock Text="{Binding ClassType}" 
+                                                                   FontSize="11"
+                                                                   Foreground="#95A5A6"
+                                                                   Margin="0,2,0,0"/>
+                                                    </StackPanel>
+
+                                                    <!-- Преподаватель -->
+                                                    <StackPanel Grid.Column="5" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding Teacher}" 
+                                                                   FontSize="12"
+                                                                   TextWrapping="Wrap"
+                                                                   Foreground="#2C3E50"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </Button>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- Статус бар -->
+        <Border Grid.Row="3" Background="#ECF0F1" Padding="15,8">
+            <TextBlock Text="{Binding StatusText}" 
+                       FontSize="12" 
+                       Foreground="#7F8C8D"/>
+        </Border>
+    </Grid>
+
+    <Window.Styles>
+        <Style Selector="Button.nav-button">
+            <Setter Property="Background" Value="#3498DB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="CornerRadius" Value="5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        
+        <Style Selector="Button.nav-button:pointerover">
+            <Setter Property="Background" Value="#2980B9"/>
+        </Style>
+
+        <Style Selector="Button.import-button">
+            <Setter Property="Background" Value="#27AE60"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="CornerRadius" Value="5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        
+        <Style Selector="Button.import-button:pointerover">
+            <Setter Property="Background" Value="#229954"/>
+        </Style>
+
+        <Style Selector="Button.class-item">
+            <Setter Property="Background" Value="#F8F9FA"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        
+        <Style Selector="Button.class-item:pointerover">
+            <Setter Property="Background" Value="#E8F4F8"/>
+            <Setter Property="BorderBrush" Value="#3498DB"/>
+        </Style>
+    </Window.Styles>
+</Window>

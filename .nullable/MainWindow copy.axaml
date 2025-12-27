@@ -1,0 +1,82 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:avaloniaApp_fsharp_schedule"
+        x:Class="avaloniaApp_fsharp_schedule.MainWindow"
+        Title="Расписание группы 20490"
+        Width="900" Height="600"
+        MinWidth="700" MinHeight="400">
+
+    <Grid RowDefinitions="Auto,Auto,*" Margin="20">
+        
+        <TextBlock x:Name="FullDateLabel"
+                   Grid.Row="0"
+                   Text="13 ноября 2025 года, Четверг, верхняя неделя"
+                   FontSize="18"
+                   FontWeight="SemiBold"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,10"/>
+
+        <DockPanel Grid.Row="1" Margin="0,0,0,15">
+            <Button x:Name="PrevButton"
+                    Content="⟨"
+                    Width="35"
+                    Height="35"
+                    DockPanel.Dock="Left"
+                    Margin="0,0,10,0"/>
+
+            <Button x:Name="NextButton"
+                    Content="⟩"
+                    Width="35"
+                    Height="35"
+                    DockPanel.Dock="Right"
+                    Margin="10,0,0,0"/>
+
+            <TextBlock x:Name="DateLabel"
+                    Text="Загрузка..."
+                    FontSize="16"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"/>
+        </DockPanel>
+
+        <ScrollViewer Grid.Row="2">
+            <ItemsControl x:Name="ScheduleList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type local:ClassItem}">
+                        <!-- 👇 Весь предмет обёрнут в Border с ToolTip -->
+                        <Border Margin="0,4"
+                            Padding="12"
+                            CornerRadius="4"
+                            Background="#F0F0F0"
+                            ToolTip.Tip="{Binding ExamTypeString}">
+                            
+                            <Grid ColumnDefinitions="100,*" RowDefinitions="Auto,Auto,Auto">
+                                <TextBlock Grid.Row="0" Grid.Column="0"
+                                           Text="{Binding Time}"
+                                           FontWeight="Bold"
+                                           FontSize="16"/>
+
+                                <TextBlock Grid.Row="0" Grid.Column="1"
+                                           Text="{Binding Subject}"
+                                           FontWeight="Bold"
+                                           FontSize="16"
+                                           TextWrapping="Wrap"/>
+
+                                <TextBlock Grid.Row="1" Grid.Column="1"
+                                           Text="{Binding Teacher}"
+                                           FontSize="14"
+                                           Foreground="DarkSlateGray"
+                                           Margin="0,4,0,0"/>
+
+                                <TextBlock Grid.Row="2" Grid.Column="1"
+                                           Text="{Binding Classroom}"
+                                           FontSize="13"
+                                           Foreground="Gray"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+        
+    </Grid>
+</Window>
